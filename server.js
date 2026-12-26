@@ -52,13 +52,13 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // TICKETS ROUTES
-app.get('/ticket', ticketsCtrl.index)
+app.get('/tickets', ticketsCtrl.index)
 app.get('/tickets/new', isSignedIn, ticketsCtrl.showNewForm)
 app.post('/tickets', isSignedIn, ticketsCtrl.create)
 app.get('/tickets/:ticketId', ticketsCtrl.show)
 app.get('/tickets/:ticketId/edit', isSignedIn, ticketsCtrl.edit)
 app.put('/tickets/:ticketId', isSignedIn, ticketsCtrl.update)
-app.delete('/tickets/:ticketId/delete', isSignedIn, ticketsCtrl.deleteTicket)
+app.delete('/tickets/:ticketId', isSignedIn, ticketsCtrl.deleteTicket)
 
 // ARTICLES ROUTES
 app.get('/articles', articlesCtrl.index)

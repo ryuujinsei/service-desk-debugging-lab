@@ -7,7 +7,7 @@ const index = async (req, res) => {
 }
 
 const showNewForm = (req, res) => {
-    res.render('tickets/news.ejs')
+    res.render('tickets/new.ejs')
 }
 
 const create = async (req, res) => {
@@ -20,7 +20,7 @@ const create = async (req, res) => {
 }
 
 const show = async (req, res) => {
-    const foundTicket = await Ticket.findById(req.params.id).populate('owner', 'username')
+    const foundTicket = await Ticket.findById(req.params.ticketId).populate('owner', 'username')
 
     if (!foundTicket) {
         return res.render('error.ejs', { message: 'Ticket not found.' })
@@ -41,7 +41,7 @@ const edit = async (req, res) => {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
 
-    res.render('tickets/edit.ejs', { tickets: foundTicket })
+    res.render('tickets/edit.ejs', { ticket: foundTicket })
 }
 
 const update = async (req, res) => {

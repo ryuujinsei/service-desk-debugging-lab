@@ -5,7 +5,7 @@
         <h1><%= ticket.subject %></h1>
         <p><strong>Location:</strong> <%= ticket.location %></p>
         <% if (ticket.owner) { %>
-            <p><strong>Reported by:</strong> <%= ticket.owner.userName %></p>
+            <p><strong>Reported by:</strong> <%= ticket.owner.username %></p>
         <% } %>
         <p class="description"><%= ticket.description %></p>
 
