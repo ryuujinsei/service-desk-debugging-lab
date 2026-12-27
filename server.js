@@ -65,7 +65,7 @@ app.get('/articles', articlesCtrl.index)
 app.get('/articles/new', isSignedIn, articlesCtrl.showNewForm)
 app.post('/articles', isSignedIn, articlesCtrl.create)
 app.get('/articles/:articleId', articlesCtrl.show)
-app.get('/articles/:articleId/edti', isSignedIn, articlesCtrl.edit)
+app.get('/articles/:articleId/edit', isSignedIn, articlesCtrl.edit)
 app.put('/articles/:articleId', isSignedIn, articlesCtrl.update)
 app.delete('/articles/:articleId', isSignedIn, articlesCtrl.deleteArticle)
 
